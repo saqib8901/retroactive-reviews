@@ -70,11 +70,13 @@ model GoogleClick {
 }
 
 model ReviewRequest {
-  id         String   @id @default(uuid()) @db.Uuid
-  businessId String   @map("business_id") @db.Uuid
+  id         String    @id @default(uuid()) @db.Uuid
+  businessId String    @map("business_id") @db.Uuid
   channel    String // "sms" | "email"
   contact    String // phone number or email address
-  sentAt     DateTime @default(now()) @map("sent_at")
+  sentAt     DateTime  @default(now()) @map("sent_at")
+  clickedAt  DateTime? @map("clicked_at") // set when the recipient opens the rating link — NOT whether they rated (ratings stay anonymous)
+  remindedAt DateTime? @map("reminded_at") // set once the one allowed reminder has been sent
 
   business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
 

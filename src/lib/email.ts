@@ -43,16 +43,24 @@ export async function sendFeedbackNotification({
   }
 }
 
-export async function sendReviewRequestEmail(to: string, businessName: string, ratingUrl: string) {
+export async function sendReviewRequestEmail(
+  to: string,
+  businessName: string,
+  ratingUrl: string,
+  isReminder = false
+) {
+  const subject = isReminder
+    ? `Still want to share your feedback for ${businessName}?`
+    : `How was your visit to ${businessName}?`;
+  const intro = isReminder
+    ? `Just a quick reminder — ${businessName} would still love to hear about your visit.`
+    : `Hi! ${businessName} would love to hear about your recent visit.`;
+
   const { error } = await resend.emails.send({
     from: FROM_ADDRESS,
     to,
-    subject: `How was your visit to ${businessName}?`,
-    text: [
-      `Hi! ${businessName} would love to hear about your recent visit.`,
-      "",
-      `Tap here to rate your experience: ${ratingUrl}`,
-    ].join("\n"),
+    subject,
+    text: [intro, "", `Tap here to rate your experience: ${ratingUrl}`].join("\n"),
   });
 
   if (error) {

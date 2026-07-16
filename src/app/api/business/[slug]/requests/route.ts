@@ -2,8 +2,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isValidSessionToken, SESSION_COOKIE_NAME } from "@/lib/auth";
-import { sendReviewRequestSms } from "@/lib/sms";
-import { sendReviewRequestEmail } from "@/lib/email";
+import { sendInitialReviewRequest } from "@/lib/reviewRequests";
 import { parseContact } from "@/lib/contactParsing";
 
 const MAX_CONTACTS = 200;
@@ -36,10 +35,6 @@ export async function POST(
     );
   }
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
-  const ratingUrl = `${appUrl}/${business.slug}`;
-  const smsBody = `Hi! ${business.name} would love your feedback. Rate your visit: ${ratingUrl}`;
-
   const parsed = contacts
     .filter((c): c is string => typeof c === "string" && c.trim().length > 0)
     .map((c) => parseContact(c));
@@ -49,13 +44,12 @@ export async function POST(
       if (contact.channel === "invalid") {
         throw new Error("Doesn't look like a valid phone number or email.");
       }
-      if (contact.channel === "sms") {
-        await sendReviewRequestSms(contact.value, smsBody);
-      } else {
-        await sendReviewRequestEmail(contact.value, business.name, ratingUrl);
-      }
-      await prisma.reviewRequest.create({
-        data: { businessId: business.id, channel: contact.channel, contact: contact.value },
+      await sendInitialReviewRequest({
+        businessId: business.id,
+        businessName: business.name,
+        businessSlug: business.slug,
+        channel: contact.channel,
+        contact: contact.value,
       });
     })
   );

@@ -4,16 +4,31 @@ import { RatingWidget } from "@/components/RatingWidget";
 
 export const dynamic = "force-dynamic";
 
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export default async function BusinessRatingPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ rid?: string }>;
 }) {
   const { slug } = await params;
   const business = await prisma.business.findUnique({ where: { slug } });
 
   if (!business) {
     notFound();
+  }
+
+  const { rid } = await searchParams;
+  if (rid && UUID_PATTERN.test(rid)) {
+    // Records that the recipient opened the link — not what they rated. Ratings stay anonymous.
+    await prisma.reviewRequest
+      .updateMany({
+        where: { id: rid, businessId: business.id, clickedAt: null },
+        data: { clickedAt: new Date() },
+      })
+      .catch(() => {});
   }
 
   return (
