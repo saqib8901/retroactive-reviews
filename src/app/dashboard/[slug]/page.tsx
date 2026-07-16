@@ -6,6 +6,7 @@ import { LoginForm } from "@/components/LoginForm";
 import { StatsOverview } from "@/components/StatsOverview";
 import { FeedbackInbox } from "@/components/FeedbackInbox";
 import { QrSection } from "@/components/QrSection";
+import { SendRequestsForm } from "@/components/SendRequestsForm";
 
 export const dynamic = "force-dynamic";
 
@@ -72,6 +73,7 @@ export default async function DashboardPage({
         googleClicks={googleClicks}
       />
       <QrSection slug={slug} />
+      <SendRequestsForm slug={slug} />
       <FeedbackInbox slug={slug} feedback={feedback} />
     </div>
   );

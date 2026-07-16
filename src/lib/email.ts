@@ -42,3 +42,20 @@ export async function sendFeedbackNotification({
     throw new Error(`Resend error (${error.name}): ${error.message}`);
   }
 }
+
+export async function sendReviewRequestEmail(to: string, businessName: string, ratingUrl: string) {
+  const { error } = await resend.emails.send({
+    from: FROM_ADDRESS,
+    to,
+    subject: `How was your visit to ${businessName}?`,
+    text: [
+      `Hi! ${businessName} would love to hear about your recent visit.`,
+      "",
+      `Tap here to rate your experience: ${ratingUrl}`,
+    ].join("\n"),
+  });
+
+  if (error) {
+    throw new Error(`Resend error (${error.name}): ${error.message}`);
+  }
+}
