@@ -5,6 +5,7 @@ import { isValidSessionToken, SESSION_COOKIE_NAME } from "@/lib/auth";
 import { LoginForm } from "@/components/LoginForm";
 import { StatsOverview } from "@/components/StatsOverview";
 import { FeedbackInbox } from "@/components/FeedbackInbox";
+import { QrSection } from "@/components/QrSection";
 
 export const dynamic = "force-dynamic";
 
@@ -70,6 +71,7 @@ export default async function DashboardPage({
         distribution={distribution}
         googleClicks={googleClicks}
       />
+      <QrSection slug={slug} />
       <FeedbackInbox slug={slug} feedback={feedback} />
     </div>
   );
