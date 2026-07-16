@@ -33,12 +33,14 @@ export default async function BusinessRatingPage({
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-10 px-4 py-16">
-      <div className="flex flex-col items-center gap-3 text-center">
+      <div className="flex flex-col items-center gap-4 text-center">
         {business.logoUrl && (
           // eslint-disable-next-line @next/next/no-img-element -- arbitrary per-business logo URL, not a static asset
           <img src={business.logoUrl} alt={business.name} className="h-16 w-auto" />
         )}
-        <h1 className="text-2xl font-semibold text-zinc-900">{business.name}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+          {business.name}
+        </h1>
       </div>
       <RatingWidget
         businessSlug={business.slug}

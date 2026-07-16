@@ -36,7 +36,7 @@ export function FeedbackInbox({ slug, feedback }: { slug: string; feedback: Feed
       {feedback.map((item) => (
         <div
           key={item.id}
-          className={`rounded-lg border border-zinc-200 p-4 dark:border-zinc-800 ${
+          className={`rounded-xl border border-zinc-200 p-4 transition-opacity dark:border-zinc-800 ${
             item.isResolved ? "opacity-50" : ""
           }`}
         >
@@ -44,19 +44,21 @@ export function FeedbackInbox({ slug, feedback }: { slug: string; feedback: Feed
             <span className="text-sm font-medium text-zinc-900 dark:text-zinc-50">
               {item.rating.stars}★
             </span>
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">
+            <span className="text-xs text-zinc-400 dark:text-zinc-500">
               {new Date(item.createdAt).toLocaleString()}
             </span>
           </div>
           <p className="mt-2 text-sm text-zinc-700 dark:text-zinc-300">{item.comment}</p>
           {item.isResolved ? (
-            <span className="mt-3 inline-block text-xs text-zinc-400">Resolved</span>
+            <span className="mt-3 inline-block text-xs text-zinc-400 dark:text-zinc-500">
+              Resolved
+            </span>
           ) : (
             <button
               type="button"
               onClick={() => handleResolve(item.id)}
               disabled={resolvingId === item.id}
-              className="mt-3 text-xs font-medium text-zinc-500 underline underline-offset-2 disabled:opacity-50 dark:text-zinc-400"
+              className="mt-3 text-xs font-medium text-zinc-500 underline underline-offset-4 hover:text-zinc-900 disabled:opacity-50 dark:text-zinc-400 dark:hover:text-zinc-50"
             >
               {resolvingId === item.id ? "Marking..." : "Mark resolved"}
             </button>

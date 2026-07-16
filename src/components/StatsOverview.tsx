@@ -10,9 +10,11 @@ type Props = {
 
 function StatTile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col gap-1 rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
+    <div className="flex flex-col gap-1.5 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
       <span className="text-xs text-zinc-500 dark:text-zinc-400">{label}</span>
-      <span className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">{value}</span>
+      <span className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+        {value}
+      </span>
     </div>
   );
 }

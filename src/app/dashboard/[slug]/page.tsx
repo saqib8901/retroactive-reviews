@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { isValidSessionToken, SESSION_COOKIE_NAME } from "@/lib/auth";
 import { LoginForm } from "@/components/LoginForm";
+import { AppHeader } from "@/components/AppHeader";
 import { StatsOverview } from "@/components/StatsOverview";
 import { FeedbackInbox } from "@/components/FeedbackInbox";
 import { QrSection } from "@/components/QrSection";
@@ -61,20 +62,33 @@ export default async function DashboardPage({
   }
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-8 px-4 py-12">
-      <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
-        {business.name} dashboard
-      </h1>
-      <StatsOverview
-        totalRatings={totalRatings}
-        ratingsThisMonth={ratingsThisMonth}
-        averageRating={avgResult._avg.stars}
-        distribution={distribution}
-        googleClicks={googleClicks}
-      />
-      <QrSection slug={slug} />
-      <SendRequestsForm slug={slug} />
-      <FeedbackInbox slug={slug} feedback={feedback} />
+    <div className="min-h-screen">
+      <AppHeader title={business.name} backHref="/admin" backLabel="All businesses" />
+      <main className="animate-fade-in-up mx-auto flex max-w-2xl flex-col gap-10 px-4 py-10 sm:px-6">
+        <div className="flex items-center justify-between">
+          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+            {business.name}
+          </h1>
+          <a
+            href={`/${business.slug}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-zinc-500 underline underline-offset-4 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
+          >
+            View rating page ↗
+          </a>
+        </div>
+        <StatsOverview
+          totalRatings={totalRatings}
+          ratingsThisMonth={ratingsThisMonth}
+          averageRating={avgResult._avg.stars}
+          distribution={distribution}
+          googleClicks={googleClicks}
+        />
+        <QrSection slug={slug} />
+        <SendRequestsForm slug={slug} />
+        <FeedbackInbox slug={slug} feedback={feedback} />
+      </main>
     </div>
   );
 }

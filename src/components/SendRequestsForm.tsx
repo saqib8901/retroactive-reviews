@@ -48,13 +48,13 @@ export function SendRequestsForm({ slug }: { slug: string }) {
   return (
     <div className="flex flex-col gap-3">
       <h2 className="text-sm text-zinc-500 dark:text-zinc-400">Send review requests</h2>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3 rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-3 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="One phone number or email per line (or paste from a spreadsheet)"
           rows={4}
-          className="w-full rounded-lg border border-zinc-300 p-3 text-sm text-zinc-900 focus:border-zinc-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
+          className="w-full rounded-lg border border-zinc-200 bg-white p-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50"
         />
         <div className="flex items-center justify-between">
           <span className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -71,7 +71,7 @@ export function SendRequestsForm({ slug }: { slug: string }) {
       </form>
 
       {result && (
-        <div className="rounded-lg border border-zinc-200 p-4 text-sm dark:border-zinc-800">
+        <div className="animate-fade-in-up rounded-xl border border-zinc-200 p-4 text-sm dark:border-zinc-800">
           {result.sent.length > 0 && (
             <p className="text-zinc-700 dark:text-zinc-300">
               Sent to {result.sent.length} contact{result.sent.length === 1 ? "" : "s"}.
@@ -79,9 +79,7 @@ export function SendRequestsForm({ slug }: { slug: string }) {
           )}
           {result.failed.length > 0 && (
             <div className="mt-2 flex flex-col gap-1">
-              <p className="text-red-600">
-                {result.failed.length} failed:
-              </p>
+              <p className="text-red-600 dark:text-red-400">{result.failed.length} failed:</p>
               {result.failed.map((f, i) => (
                 <p key={i} className="text-xs text-zinc-500 dark:text-zinc-400">
                   {f.contact && <span className="font-mono">{f.contact}</span>}

@@ -32,8 +32,15 @@ export function LoginForm({ heading }: { heading: string }) {
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-sm flex-col items-center justify-center gap-6 px-4 text-center">
-      <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">{heading}</h1>
+    <div className="animate-fade-in-up mx-auto flex min-h-screen max-w-sm flex-col items-center justify-center gap-8 px-4 text-center">
+      <div className="flex flex-col items-center gap-2">
+        <span className="text-sm font-semibold tracking-tight text-zinc-400 dark:text-zinc-600">
+          RetroActive
+        </span>
+        <h1 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+          {heading}
+        </h1>
+      </div>
       <form onSubmit={handleSubmit} className="flex w-full flex-col gap-3">
         <input
           type="password"
@@ -41,16 +48,16 @@ export function LoginForm({ heading }: { heading: string }) {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
           autoFocus
-          className="w-full rounded-lg border border-zinc-300 p-3 text-sm text-zinc-900 focus:border-zinc-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
+          className="w-full rounded-xl border border-zinc-200 bg-white p-3.5 text-center text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50"
         />
         <button
           type="submit"
           disabled={loading || password.length === 0}
-          className="rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50 dark:bg-zinc-50 dark:text-zinc-900"
+          className="rounded-full bg-zinc-900 px-5 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50 dark:bg-zinc-50 dark:text-zinc-900"
         >
           {loading ? "Checking..." : "Log in"}
         </button>
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
       </form>
     </div>
   );

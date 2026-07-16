@@ -27,7 +27,7 @@ const EMPTY_VALUES: Values = {
 };
 
 const inputClass =
-  "w-full rounded-lg border border-zinc-300 p-2.5 text-sm text-zinc-900 focus:border-zinc-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50";
+  "w-full rounded-lg border border-zinc-200 bg-white p-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50";
 
 export function BusinessForm({ mode, initialValues }: Props) {
   const router = useRouter();
@@ -66,8 +66,8 @@ export function BusinessForm({ mode, initialValues }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
         Business name
         <input
           required
@@ -77,23 +77,28 @@ export function BusinessForm({ mode, initialValues }: Props) {
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
         Slug
-        <input
-          required
-          pattern="[a-z0-9]+(-[a-z0-9]+)*"
-          disabled={mode === "edit"}
-          value={values.slug}
-          onChange={(e) => update("slug", e.target.value)}
-          className={`${inputClass} disabled:opacity-60`}
-        />
-        <span className="text-xs text-zinc-500 dark:text-zinc-400">
+        <div className="flex items-center overflow-hidden rounded-lg border border-zinc-200 bg-white focus-within:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900">
+          <span className="pl-2.5 text-sm font-normal text-zinc-400 select-none dark:text-zinc-600">
+            /
+          </span>
+          <input
+            required
+            pattern="[a-z0-9]+(-[a-z0-9]+)*"
+            disabled={mode === "edit"}
+            value={values.slug}
+            onChange={(e) => update("slug", e.target.value)}
+            className="w-full bg-transparent p-2.5 pl-0.5 text-sm font-normal text-zinc-900 focus:outline-none disabled:opacity-60 dark:text-zinc-50"
+          />
+        </div>
+        <span className="text-xs font-normal text-zinc-500 dark:text-zinc-400">
           Lowercase letters, numbers, hyphens. Used in the rating URL and printed QR codes —
           can&apos;t change after creation.
         </span>
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
         Google review URL
         <input
           required
@@ -105,7 +110,7 @@ export function BusinessForm({ mode, initialValues }: Props) {
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
         Owner notification email
         <input
           required
@@ -116,8 +121,10 @@ export function BusinessForm({ mode, initialValues }: Props) {
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
-        Logo URL (optional)
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+        <span>
+          Logo URL <span className="font-normal text-zinc-400 dark:text-zinc-600">(optional)</span>
+        </span>
         <input
           type="url"
           value={values.logoUrl}
@@ -126,8 +133,11 @@ export function BusinessForm({ mode, initialValues }: Props) {
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-300">
-        Brand color (optional)
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
+        <span>
+          Brand color{" "}
+          <span className="font-normal text-zinc-400 dark:text-zinc-600">(optional)</span>
+        </span>
         <div className="flex items-center gap-2">
           <input
             type="text"
@@ -138,8 +148,12 @@ export function BusinessForm({ mode, initialValues }: Props) {
             className={inputClass}
           />
           <span
-            className="h-9 w-9 shrink-0 rounded-md border border-zinc-300 dark:border-zinc-700"
-            style={{ backgroundColor: /^#[0-9a-fA-F]{6}$/.test(values.brandColor) ? values.brandColor : "transparent" }}
+            className="h-9 w-9 shrink-0 rounded-md border border-zinc-200 dark:border-zinc-800"
+            style={{
+              backgroundColor: /^#[0-9a-fA-F]{6}$/.test(values.brandColor)
+                ? values.brandColor
+                : "transparent",
+            }}
           />
         </div>
       </label>
@@ -151,7 +165,7 @@ export function BusinessForm({ mode, initialValues }: Props) {
       >
         {loading ? "Saving..." : mode === "create" ? "Add business" : "Save changes"}
       </button>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
     </form>
   );
 }
