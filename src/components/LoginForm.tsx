@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-export function LoginForm({ businessName }: { businessName: string }) {
+export function LoginForm({ heading }: { heading: string }) {
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -33,9 +33,7 @@ export function LoginForm({ businessName }: { businessName: string }) {
 
   return (
     <div className="mx-auto flex min-h-screen max-w-sm flex-col items-center justify-center gap-6 px-4 text-center">
-      <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
-        {businessName} dashboard
-      </h1>
+      <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">{heading}</h1>
       <form onSubmit={handleSubmit} className="flex w-full flex-col gap-3">
         <input
           type="password"

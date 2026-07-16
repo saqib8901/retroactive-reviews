@@ -21,7 +21,7 @@ export default async function CardPage({
   const cookieStore = await cookies();
   const authenticated = isValidSessionToken(cookieStore.get(SESSION_COOKIE_NAME)?.value);
   if (!authenticated) {
-    return <LoginForm businessName={business.name} />;
+    return <LoginForm heading={`${business.name} dashboard`} />;
   }
 
   const brandColor = business.brandColor ?? "#111827";

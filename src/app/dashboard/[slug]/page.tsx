@@ -24,7 +24,7 @@ export default async function DashboardPage({
   const authenticated = isValidSessionToken(cookieStore.get(SESSION_COOKIE_NAME)?.value);
 
   if (!authenticated) {
-    return <LoginForm businessName={business.name} />;
+    return <LoginForm heading={`${business.name} dashboard`} />;
   }
 
   const startOfMonth = new Date();
