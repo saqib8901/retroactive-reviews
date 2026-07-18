@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { StarRating } from "@/components/ui/star-rating";
 
 type Props = {
   businessSlug: string;
@@ -112,20 +113,15 @@ export function RatingWidget({ businessSlug, googleReviewUrl, brandColor }: Prop
       {ratingStatus !== "ready" && (
         <div className="animate-fade-in-up flex flex-col items-center gap-7">
           <p className="text-lg text-zinc-600 dark:text-zinc-400">How was your visit?</p>
-          <div className="flex gap-1">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <button
-                key={n}
-                type="button"
-                aria-label={`${n} star${n === 1 ? "" : "s"}`}
-                disabled={ratingStatus === "loading"}
-                onClick={() => handleStarTap(n)}
-                className="rounded-full p-2 text-5xl leading-none text-zinc-200 transition-all duration-150 hover:scale-110 hover:text-[var(--brand)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] disabled:opacity-50 dark:text-zinc-700"
-              >
-                ★
-              </button>
-            ))}
-          </div>
+          <StarRating
+            ratingScale={5}
+            size="xl"
+            readonly={ratingStatus === "loading"}
+            onRatingChange={handleStarTap}
+            className={ratingStatus === "loading" ? "opacity-50" : undefined}
+            buttonClassName="focus-visible:outline-[var(--brand)]"
+            starClassName="text-zinc-200 group-hover:text-[var(--brand)] dark:text-zinc-700"
+          />
           {ratingStatus === "error" && (
             <p className="text-sm text-red-600 dark:text-red-400">
               Something went wrong. Please tap a star to try again.
