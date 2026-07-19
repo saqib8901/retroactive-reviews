@@ -4,6 +4,9 @@ import { prisma } from "@/lib/prisma";
 import { isValidSessionToken, SESSION_COOKIE_NAME } from "@/lib/auth";
 import { LoginForm } from "@/components/LoginForm";
 import { AppHeader } from "@/components/AppHeader";
+import { Card } from "@/components/ui/card";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -25,10 +28,7 @@ export default async function AdminPage() {
           <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
             Businesses
           </h1>
-          <Link
-            href="/admin/new"
-            className="rounded-full bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 dark:bg-zinc-50 dark:text-zinc-900"
-          >
+          <Link href="/admin/new" className={cn(buttonVariants({ variant: "primary", size: "sm" }))}>
             Add business
           </Link>
         </div>
@@ -41,9 +41,11 @@ export default async function AdminPage() {
 
         <div className="flex flex-col gap-3">
           {businesses.map((business) => (
-            <div
+            <Card
               key={business.id}
-              className="flex items-center justify-between rounded-xl border border-zinc-200 p-4 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:hover:border-zinc-700"
+              variant="glass-solid"
+              interactive
+              className="flex items-center justify-between"
             >
               <div className="flex items-center gap-3">
                 {business.brandColor && (
@@ -63,18 +65,18 @@ export default async function AdminPage() {
               <div className="flex gap-4 text-sm">
                 <Link
                   href={`/dashboard/${business.slug}`}
-                  className="text-zinc-600 underline underline-offset-4 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
+                  className={cn(buttonVariants({ variant: "link", size: "sm" }))}
                 >
                   Dashboard
                 </Link>
                 <Link
                   href={`/admin/${business.slug}/edit`}
-                  className="text-zinc-600 underline underline-offset-4 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
+                  className={cn(buttonVariants({ variant: "link", size: "sm" }))}
                 >
                   Edit
                 </Link>
               </div>
-            </div>
+            </Card>
           ))}
         </div>
       </main>

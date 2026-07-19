@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Input } from "@/components/ui/input";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type Values = {
   name: string;
@@ -25,9 +28,6 @@ const EMPTY_VALUES: Values = {
   brandColor: "",
   ownerEmail: "",
 };
-
-const inputClass =
-  "w-full rounded-lg border border-zinc-200 bg-white p-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50";
 
 export function BusinessForm({ mode, initialValues }: Props) {
   const router = useRouter();
@@ -69,17 +69,16 @@ export function BusinessForm({ mode, initialValues }: Props) {
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <label className="flex flex-col gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
         Business name
-        <input
+        <Input
           required
           value={values.name}
           onChange={(e) => update("name", e.target.value)}
-          className={inputClass}
         />
       </label>
 
       <label className="flex flex-col gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
         Slug
-        <div className="flex items-center overflow-hidden rounded-lg border border-zinc-200 bg-white focus-within:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="flex items-center overflow-hidden rounded-xl border border-zinc-200 bg-white focus-within:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900">
           <span className="pl-2.5 text-sm font-normal text-zinc-400 select-none dark:text-zinc-600">
             /
           </span>
@@ -100,24 +99,22 @@ export function BusinessForm({ mode, initialValues }: Props) {
 
       <label className="flex flex-col gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
         Google review URL
-        <input
+        <Input
           required
           type="url"
           placeholder="https://search.google.com/local/writereview?placeid=..."
           value={values.googleReviewUrl}
           onChange={(e) => update("googleReviewUrl", e.target.value)}
-          className={inputClass}
         />
       </label>
 
       <label className="flex flex-col gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300">
         Owner notification email
-        <input
+        <Input
           required
           type="email"
           value={values.ownerEmail}
           onChange={(e) => update("ownerEmail", e.target.value)}
-          className={inputClass}
         />
       </label>
 
@@ -125,11 +122,10 @@ export function BusinessForm({ mode, initialValues }: Props) {
         <span>
           Logo URL <span className="font-normal text-zinc-400 dark:text-zinc-600">(optional)</span>
         </span>
-        <input
+        <Input
           type="url"
           value={values.logoUrl}
           onChange={(e) => update("logoUrl", e.target.value)}
-          className={inputClass}
         />
       </label>
 
@@ -139,13 +135,12 @@ export function BusinessForm({ mode, initialValues }: Props) {
           <span className="font-normal text-zinc-400 dark:text-zinc-600">(optional)</span>
         </span>
         <div className="flex items-center gap-2">
-          <input
+          <Input
             type="text"
             placeholder="#C0392B"
             pattern="#[0-9a-fA-F]{6}"
             value={values.brandColor}
             onChange={(e) => update("brandColor", e.target.value)}
-            className={inputClass}
           />
           <span
             className="h-9 w-9 shrink-0 rounded-md border border-zinc-200 dark:border-zinc-800"
@@ -161,7 +156,7 @@ export function BusinessForm({ mode, initialValues }: Props) {
       <button
         type="submit"
         disabled={loading}
-        className="self-start rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50 dark:bg-zinc-50 dark:text-zinc-900"
+        className={cn(buttonVariants({ variant: "primary" }), "self-start")}
       >
         {loading ? "Saving..." : mode === "create" ? "Add business" : "Save changes"}
       </button>

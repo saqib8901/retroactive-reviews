@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { RatingWidget } from "@/components/RatingWidget";
+import { AuroraBackground } from "@/components/ui/aurora-background";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +33,8 @@ export default async function BusinessRatingPage({
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-10 px-4 py-16">
+    <div className="relative flex min-h-screen flex-col items-center justify-center gap-10 overflow-hidden px-4 py-16">
+      <AuroraBackground variant="subtle" />
       <div className="flex flex-col items-center gap-4 text-center">
         {business.logoUrl && (
           // eslint-disable-next-line @next/next/no-img-element -- arbitrary per-business logo URL, not a static asset

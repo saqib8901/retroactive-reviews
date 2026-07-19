@@ -1,8 +1,13 @@
+import { Card } from "@/components/ui/card";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
 export function QrSection({ slug }: { slug: string }) {
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="text-sm text-zinc-500 dark:text-zinc-400">QR code</h2>
-      <div className="flex items-center gap-6 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
+      <SectionHeading>QR code</SectionHeading>
+      <Card variant="glass-solid" className="flex items-center gap-6">
         <div className="shrink-0 rounded-lg bg-white p-2 shadow-sm">
           {/* eslint-disable-next-line @next/next/no-img-element -- server-generated QR image, not a static asset */}
           <img
@@ -14,24 +19,24 @@ export function QrSection({ slug }: { slug: string }) {
         <div className="flex flex-col gap-2 text-sm">
           <a
             href={`/api/business/${slug}/qr?format=png&download=1`}
-            className="text-zinc-700 underline underline-offset-4 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-50"
+            className={cn(buttonVariants({ variant: "link", size: "sm" }))}
           >
             Download PNG
           </a>
           <a
             href={`/api/business/${slug}/qr?format=svg&download=1`}
-            className="text-zinc-700 underline underline-offset-4 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-50"
+            className={cn(buttonVariants({ variant: "link", size: "sm" }))}
           >
             Download SVG
           </a>
           <a
             href={`/dashboard/${slug}/card`}
-            className="text-zinc-700 underline underline-offset-4 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-zinc-50"
+            className={cn(buttonVariants({ variant: "link", size: "sm" }))}
           >
             Printable front-desk card
           </a>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

@@ -1,3 +1,6 @@
+import { Card } from "@/components/ui/card";
+import { SectionHeading } from "@/components/ui/section-heading";
+
 type Distribution = Record<1 | 2 | 3 | 4 | 5, number>;
 
 type Props = {
@@ -10,12 +13,12 @@ type Props = {
 
 function StatTile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col gap-1.5 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
+    <Card variant="glass-solid" className="flex flex-col gap-1.5">
       <span className="text-xs text-zinc-500 dark:text-zinc-400">{label}</span>
       <span className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
         {value}
       </span>
-    </div>
+    </Card>
   );
 }
 
@@ -41,7 +44,7 @@ export function StatsOverview({
       </div>
 
       <div className="flex flex-col gap-2">
-        <h2 className="text-sm text-zinc-500 dark:text-zinc-400">Star distribution</h2>
+        <SectionHeading>Star distribution</SectionHeading>
         <div className="flex flex-col gap-2">
           {([5, 4, 3, 2, 1] as const).map((star) => {
             const count = distribution[star];
@@ -54,7 +57,7 @@ export function StatsOverview({
                 <div className="h-4 flex-1 overflow-hidden rounded-sm bg-zinc-100 dark:bg-zinc-900">
                   <div
                     title={`${count} rating${count === 1 ? "" : "s"}`}
-                    className="h-full rounded-sm bg-[#2a78d6] transition-[width] dark:bg-[#3987e5]"
+                    className="h-full rounded-sm bg-[var(--chart-series-1)] transition-[width]"
                     style={{ width: count === 0 ? 0 : `${widthPct}%` }}
                   />
                 </div>

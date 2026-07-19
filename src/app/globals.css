@@ -3,12 +3,47 @@
 :root {
   --background: #fafafa;
   --foreground: #18181b;
+
+  /* Aurora palette — raw hues: gradients, glows, borders, icons, dark-mode fills only.
+     Never use these under text — see the -solid variants below. */
+  --aurora-blue: #0080ff;
+  --aurora-magenta: #ff1493;
+  --aurora-cyan: #00ffff;
+
+  /* Darkened variants, safe for any light-mode fill with text sitting on it.
+     Raw --aurora-blue vs white is 3.80:1 (fails AA); this hits 5.57:1. */
+  --aurora-blue-solid: #0066cc;
+  --aurora-magenta-solid: #c4106e;
+
+  /* Glass surfaces — dramatic (Tier 1: landing hero) */
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.2);
+
+  /* Glass surfaces — high-contrast (Tier 2: rating page, dashboard, admin) */
+  --glass-bg-solid: rgba(255, 255, 255, 0.85);
+  --glass-border-solid: rgba(24, 24, 27, 0.08);
+
+  /* Mesh background canvas */
+  --mesh-base: #f5f3ff;
+  --mesh-opacity: 0.32;
+  --mesh-blend: normal;
+
+  /* Chart series (dataviz), theme-aware via the media query below */
+  --chart-series-1: var(--aurora-blue-solid);
+
+  --font-heading: var(--font-space-grotesk);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-aurora-blue: var(--aurora-blue);
+  --color-aurora-magenta: var(--aurora-magenta);
+  --color-aurora-cyan: var(--aurora-cyan);
+  --color-aurora-blue-solid: var(--aurora-blue-solid);
+  --color-aurora-magenta-solid: var(--aurora-magenta-solid);
+  --font-sans: var(--font-dm-sans);
+  --font-heading: var(--font-heading);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -16,6 +51,17 @@
   :root {
     --background: #09090b;
     --foreground: #fafafa;
+
+    --glass-bg: rgba(24, 24, 27, 0.35);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-bg-solid: rgba(24, 24, 27, 0.85);
+    --glass-border-solid: rgba(255, 255, 255, 0.1);
+
+    --mesh-base: #0a0a12;
+    --mesh-opacity: 0.55;
+    --mesh-blend: screen;
+
+    --chart-series-1: var(--aurora-blue);
   }
 }
 
@@ -23,6 +69,13 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), var(--font-sans), ui-sans-serif, sans-serif;
 }
 
 /* Tap highlight is distracting on the one-tap star UI; keep the real focus ring instead. */
@@ -49,5 +102,101 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in-up {
     animation: none;
+  }
+}
+
+/* Aurora mesh background — layered blurred blobs, transform-only animation (GPU-cheap). */
+.aurora-mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--mesh-base);
+}
+
+.aurora-mesh .blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+  mix-blend-mode: var(--mesh-blend);
+  opacity: var(--mesh-opacity);
+}
+
+.aurora-mesh .blob-blue {
+  background: var(--aurora-blue);
+  width: 55%;
+  height: 55%;
+  top: -10%;
+  left: -10%;
+  animation: aurora-drift-a 9s ease-in-out infinite alternate;
+}
+
+.aurora-mesh .blob-magenta {
+  background: var(--aurora-magenta);
+  width: 50%;
+  height: 50%;
+  top: 30%;
+  right: -12%;
+  animation: aurora-drift-b 10.5s ease-in-out infinite alternate;
+  animation-delay: -3s;
+}
+
+.aurora-mesh .blob-cyan {
+  background: var(--aurora-cyan);
+  width: 45%;
+  height: 45%;
+  bottom: -10%;
+  left: 20%;
+  animation: aurora-drift-c 12s ease-in-out infinite alternate;
+  animation-delay: -6s;
+}
+
+@keyframes aurora-drift-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 8%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-4%, 4%, 0) scale(0.96);
+  }
+}
+
+@keyframes aurora-drift-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-8%, 6%, 0) scale(0.94);
+  }
+  100% {
+    transform: translate3d(4%, -6%, 0) scale(1.06);
+  }
+}
+
+@keyframes aurora-drift-c {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, -8%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-6%, -3%, 0) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-mesh .blob {
+    animation: none;
+  }
+}
+
+@media print {
+  .aurora-mesh {
+    display: none !important;
   }
 }

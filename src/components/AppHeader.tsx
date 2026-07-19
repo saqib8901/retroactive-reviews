@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type Props = {
   title?: string;
@@ -21,11 +23,15 @@ export function AppHeader({ title, backHref, backLabel = "Back" }: Props) {
   }
 
   return (
-    <header className="flex items-center justify-between border-b border-zinc-200 px-4 py-4 sm:px-6 dark:border-zinc-800">
+    <header className="relative flex items-center justify-between border-b border-zinc-200 px-4 py-4 sm:px-6 dark:border-zinc-800">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[var(--aurora-blue)] via-[var(--aurora-magenta)] to-[var(--aurora-cyan)] opacity-40"
+        aria-hidden="true"
+      />
       <div className="flex min-w-0 items-center gap-2.5 text-sm">
         <Link
           href="/admin"
-          className="shrink-0 font-semibold tracking-tight text-zinc-900 dark:text-zinc-50"
+          className="font-heading shrink-0 font-semibold tracking-tight text-zinc-900 dark:text-zinc-50"
         >
           RetroActive
         </Link>
@@ -38,10 +44,7 @@ export function AppHeader({ title, backHref, backLabel = "Back" }: Props) {
       </div>
       <div className="flex shrink-0 items-center gap-5 text-sm">
         {backHref && (
-          <Link
-            href={backHref}
-            className="text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
-          >
+          <Link href={backHref} className={cn(buttonVariants({ variant: "link", size: "sm" }))}>
             {backLabel}
           </Link>
         )}
@@ -49,7 +52,7 @@ export function AppHeader({ title, backHref, backLabel = "Back" }: Props) {
           type="button"
           onClick={handleLogout}
           disabled={loggingOut}
-          className="text-zinc-500 transition-colors hover:text-zinc-900 disabled:opacity-50 dark:text-zinc-400 dark:hover:text-zinc-50"
+          className={cn(buttonVariants({ variant: "link", size: "sm" }))}
         >
           Log out
         </button>

@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Card } from "@/components/ui/card";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type FeedbackItem = {
   id: string;
@@ -29,16 +33,15 @@ export function FeedbackInbox({ slug, feedback }: { slug: string; feedback: Feed
 
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="text-sm text-zinc-500 dark:text-zinc-400">Private feedback</h2>
+      <SectionHeading>Private feedback</SectionHeading>
       {feedback.length === 0 && (
         <p className="text-sm text-zinc-500 dark:text-zinc-400">No private feedback yet.</p>
       )}
       {feedback.map((item) => (
-        <div
+        <Card
           key={item.id}
-          className={`rounded-xl border border-zinc-200 p-4 transition-opacity dark:border-zinc-800 ${
-            item.isResolved ? "opacity-50" : ""
-          }`}
+          variant="glass-solid"
+          className={cn("transition-opacity", item.isResolved && "opacity-50")}
         >
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium text-zinc-900 dark:text-zinc-50">
@@ -58,12 +61,12 @@ export function FeedbackInbox({ slug, feedback }: { slug: string; feedback: Feed
               type="button"
               onClick={() => handleResolve(item.id)}
               disabled={resolvingId === item.id}
-              className="mt-3 text-xs font-medium text-zinc-500 underline underline-offset-4 hover:text-zinc-900 disabled:opacity-50 dark:text-zinc-400 dark:hover:text-zinc-50"
+              className={cn(buttonVariants({ variant: "link", size: "sm" }), "mt-3 text-xs")}
             >
               {resolvingId === item.id ? "Marking..." : "Mark resolved"}
             </button>
           )}
-        </div>
+        </Card>
       ))}
     </div>
   );

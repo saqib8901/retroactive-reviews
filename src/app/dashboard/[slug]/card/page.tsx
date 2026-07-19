@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { isValidSessionToken, SESSION_COOKIE_NAME } from "@/lib/auth";
 import { LoginForm } from "@/components/LoginForm";
 import { PrintButton } from "@/components/PrintButton";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +33,7 @@ export default async function CardPage({
     <div className="flex min-h-screen flex-col items-center gap-8 bg-zinc-100 px-4 py-12 print:bg-white print:py-0 dark:bg-zinc-950 print:dark:bg-white">
       <Link
         href={`/dashboard/${slug}`}
-        className="self-start text-sm text-zinc-500 underline underline-offset-4 hover:text-zinc-900 print:hidden dark:text-zinc-400 dark:hover:text-zinc-50"
+        className={cn(buttonVariants({ variant: "link", size: "sm" }), "self-start print:hidden")}
       >
         ← Back to dashboard
       </Link>

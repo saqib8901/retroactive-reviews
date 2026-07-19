@@ -8,6 +8,8 @@ import { StatsOverview } from "@/components/StatsOverview";
 import { FeedbackInbox } from "@/components/FeedbackInbox";
 import { QrSection } from "@/components/QrSection";
 import { SendRequestsForm } from "@/components/SendRequestsForm";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -73,7 +75,7 @@ export default async function DashboardPage({
             href={`/${business.slug}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-zinc-500 underline underline-offset-4 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-50"
+            className={cn(buttonVariants({ variant: "link", size: "sm" }))}
           >
             View rating page ↗
           </a>

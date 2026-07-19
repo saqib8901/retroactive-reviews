@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import { StarRating } from "@/components/ui/star-rating";
+import { Card } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/input";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type Props = {
   businessSlug: string;
@@ -74,7 +78,8 @@ export function RatingWidget({ businessSlug, googleReviewUrl, brandColor }: Prop
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleGoogleClick}
-      className="inline-flex items-center justify-center rounded-full bg-[var(--brand)] px-7 py-3.5 text-base font-medium text-white shadow-sm transition-transform duration-150 hover:scale-[1.02] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] active:scale-[0.98]"
+      style={{ boxShadow: "0 0 28px -6px var(--brand)" }}
+      className="inline-flex items-center justify-center rounded-full bg-[var(--brand)] px-7 py-3.5 text-base font-medium text-white transition-transform duration-150 hover:scale-[1.02] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] active:scale-[0.98]"
     >
       Leave a Google Review
     </a>
@@ -82,18 +87,18 @@ export function RatingWidget({ businessSlug, googleReviewUrl, brandColor }: Prop
 
   const feedbackForm = (
     <form onSubmit={handleFeedbackSubmit} className="flex w-full flex-col gap-3">
-      <textarea
+      <Textarea
         value={feedbackText}
         onChange={(e) => setFeedbackText(e.target.value)}
         placeholder="Tell us what happened..."
         rows={4}
         maxLength={2000}
-        className="w-full rounded-xl border border-zinc-200 bg-white p-3.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-[var(--brand)] focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50"
+        className="p-3.5 focus:border-[var(--brand)]"
       />
       <button
         type="submit"
         disabled={feedbackStatus === "loading" || feedbackText.trim().length === 0}
-        className="self-start rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-900"
+        className={cn(buttonVariants({ variant: "secondary" }), "self-start")}
       >
         {feedbackStatus === "loading" ? "Sending..." : "Send private feedback"}
       </button>
@@ -106,9 +111,10 @@ export function RatingWidget({ businessSlug, googleReviewUrl, brandColor }: Prop
   );
 
   return (
-    <div
+    <Card
+      variant="glass-solid"
       style={brandStyle}
-      className="flex w-full max-w-sm flex-col items-center gap-7 text-center"
+      className="flex w-full max-w-sm flex-col items-center gap-7 p-8 text-center"
     >
       {ratingStatus !== "ready" && (
         <div className="animate-fade-in-up flex flex-col items-center gap-7">
@@ -181,6 +187,6 @@ export function RatingWidget({ businessSlug, googleReviewUrl, brandColor }: Prop
           </p>
         </div>
       )}
-    </div>
+    </Card>
   );
 }

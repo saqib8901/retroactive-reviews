@@ -1,6 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Card } from "@/components/ui/card";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { Textarea } from "@/components/ui/input";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type Result = { sent: string[]; failed: { contact: string; error: string }[] };
 
@@ -47,31 +52,33 @@ export function SendRequestsForm({ slug }: { slug: string }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="text-sm text-zinc-500 dark:text-zinc-400">Send review requests</h2>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3 rounded-xl border border-zinc-200 p-4 dark:border-zinc-800">
-        <textarea
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="One phone number or email per line (or paste from a spreadsheet)"
-          rows={4}
-          className="w-full rounded-lg border border-zinc-200 bg-white p-3 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50"
-        />
-        <div className="flex items-center justify-between">
-          <span className="text-xs text-zinc-500 dark:text-zinc-400">
-            {contacts.length} contact{contacts.length === 1 ? "" : "s"} detected
-          </span>
-          <button
-            type="submit"
-            disabled={status === "sending" || contacts.length === 0}
-            className="rounded-full bg-zinc-900 px-5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50 dark:bg-zinc-50 dark:text-zinc-900"
-          >
-            {status === "sending" ? "Sending..." : "Send requests"}
-          </button>
-        </div>
+      <SectionHeading>Send review requests</SectionHeading>
+      <form onSubmit={handleSubmit}>
+        <Card variant="glass-solid" className="flex flex-col gap-3">
+          <Textarea
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="One phone number or email per line (or paste from a spreadsheet)"
+            rows={4}
+            className="p-3"
+          />
+          <div className="flex items-center justify-between">
+            <span className="text-xs text-zinc-500 dark:text-zinc-400">
+              {contacts.length} contact{contacts.length === 1 ? "" : "s"} detected
+            </span>
+            <button
+              type="submit"
+              disabled={status === "sending" || contacts.length === 0}
+              className={cn(buttonVariants({ variant: "primary", size: "sm" }))}
+            >
+              {status === "sending" ? "Sending..." : "Send requests"}
+            </button>
+          </div>
+        </Card>
       </form>
 
       {result && (
-        <div className="animate-fade-in-up rounded-xl border border-zinc-200 p-4 text-sm dark:border-zinc-800">
+        <Card variant="glass-solid" className="animate-fade-in-up text-sm">
           {result.sent.length > 0 && (
             <p className="text-zinc-700 dark:text-zinc-300">
               Sent to {result.sent.length} contact{result.sent.length === 1 ? "" : "s"}.
@@ -89,7 +96,7 @@ export function SendRequestsForm({ slug }: { slug: string }) {
               ))}
             </div>
           )}
-        </div>
+        </Card>
       )}
     </div>
   );
